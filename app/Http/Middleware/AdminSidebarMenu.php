@@ -745,23 +745,39 @@ class AdminSidebarMenu
                 )->order(55);
             }
 
-            //Commission menu
-            if (auth()->user()->can('commission.view') || auth()->user()->can('supplier.view') || auth()->user()->can('customer.view')) {
-                $menu->url(
-                    action([\App\Http\Controllers\CommissionController::class, 'index']),
-                    'Commission',
-                    [
-                        'icon' => '<svg aria-hidden="true" class="tw-size-5 tw-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                            <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-                            <path d="M16 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"></path>
-                            <path d="M8 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"></path>
-                            <path d="M7 7l10 10"></path>
-                            <path d="M7 17l10 -10"></path>
-                          </svg>',
-                        'active' => request()->segment(1) == 'commissions'
-                    ]
-                )->order(57);
-            }
+            //Commission dropdown
+if (auth()->user()->can('commission.view') || auth()->user()->can('supplier.view') || auth()->user()->can('customer.view')) {
+    $menu->dropdown(
+        'Commission',
+        function ($sub) {
+            $sub->url(
+                action([\App\Http\Controllers\CommissionSellerController::class, 'index']),
+                'Commission Sellers',
+                ['icon' => '', 'active' => request()->segment(1) == 'commission-sellers']
+            );
+            $sub->url(
+                action([\App\Http\Controllers\CommissionProductController::class, 'index']),
+                'Commission Products',
+                ['icon' => '', 'active' => request()->segment(1) == 'commission-products']
+            );
+            $sub->url(
+    action([\App\Http\Controllers\CommissionEarningController::class, 'index']),
+    'Earnings & Sales',
+    ['icon' => '', 'active' => request()->segment(1) == 'commission-earnings']
+);
+        },
+        [
+            'icon' => '<svg aria-hidden="true" class="tw-size-5 tw-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+                <path d="M16 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"></path>
+                <path d="M8 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"></path>
+                <path d="M7 7l10 10"></path>
+                <path d="M7 17l10 -10"></path>
+              </svg>',
+            'active' => in_array(request()->segment(1), ['commission-sellers', 'commission-products'])
+        ]
+    )->order(57);
+}
 
             //Backup menu
             if (auth()->user()->can('backup')) {

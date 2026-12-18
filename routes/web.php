@@ -73,8 +73,47 @@ use Illuminate\Controllers\CommissionController;
 |
 */
 
+Route::middleware(['setData', 'auth', 'SetSessionData', 'language', 'timezone', 'AdminSidebarMenu', 'CheckUserLogin'])->group(function () {
+    // ... your existing routes (Home, Contacts, Products, etc.) ...
 
-Route::resource('commissions', \App\Http\Controllers\CommissionController::class);
+    // ─────────────────────────────────────────────────────────────
+    // COMMISSION MODULE ROUTES
+    // ─────────────────────────────────────────────────────────────
+
+    // Custom static routes FIRST (must come before Route::resource)
+    Route::get('commission-products/price/{product_id}', [\App\Http\Controllers\CommissionProductController::class, 'getProductPrice'])
+        ->name('commission-products.price');
+
+    Route::get('commission-products/{id}/videos', [\App\Http\Controllers\CommissionProductController::class, 'videos'])
+        ->name('commission-products.videos');
+
+    Route::post('commission-products/{id}/videos', [\App\Http\Controllers\CommissionProductController::class, 'storeVideo'])
+        ->name('commission-products.store-video');
+
+    Route::delete('commission-videos/{video_id}', [\App\Http\Controllers\CommissionProductController::class, 'deleteVideo'])
+        ->name('commission-videos.delete');
+
+    // Resource routes (index, create, store, show, edit, update, destroy)
+    Route::resource('commission-sellers', \App\Http\Controllers\CommissionSellerController::class);
+    Route::resource('commission-products', \App\Http\Controllers\CommissionProductController::class);
+
+    // Commission Earnings
+    Route::get('commission-earnings', [\App\Http\Controllers\CommissionEarningController::class, 'index'])
+        ->name('commission-earnings.index');
+
+    Route::get('commission-earnings/seller/{seller_id}/mark-all-paid', [\App\Http\Controllers\CommissionEarningController::class, 'markAllPaid'])
+        ->name('commission-earnings.mark-all-paid');
+
+    Route::get('commission-earnings/seller/{seller_id}', [\App\Http\Controllers\CommissionEarningController::class, 'showSeller'])
+        ->name('commission-earnings.seller');
+
+    Route::get('commission-earnings/{id}/mark-paid', [\App\Http\Controllers\CommissionEarningController::class, 'markPaid'])
+        ->name('commission-earnings.mark-paid');
+
+    Route::get('commission-earnings/{id}/mark-pending', [\App\Http\Controllers\CommissionEarningController::class, 'markPending'])
+        ->name('commission-earnings.mark-pending');
+});
+
 include_once 'install_r.php';
 
 Route::middleware(['setData'])->group(function () {
