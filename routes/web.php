@@ -112,6 +112,10 @@ Route::middleware(['setData', 'auth', 'SetSessionData', 'language', 'timezone', 
 
     Route::get('commission-earnings/{id}/mark-pending', [\App\Http\Controllers\CommissionEarningController::class, 'markPending'])
         ->name('commission-earnings.mark-pending');
+
+    // Images (from video manager)
+Route::post('commission-products/{id}/images', [\App\Http\Controllers\CommissionProductController::class, 'storeImages'])->name('commission-products.store-images');
+Route::delete('commission-images/{image_id}', [\App\Http\Controllers\CommissionProductController::class, 'deleteImage'])->name('commission-images.delete');
 });
 
 include_once 'install_r.php';

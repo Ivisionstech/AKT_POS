@@ -18,6 +18,7 @@ return [
     'customer' => 'Customer',
     'purchase' => 'Purchase & Stock Adjustment',
     'report' => 'Report',
+    'commission' => 'Commission',
 
     'user.view' => 'View user',
     'user.create' => 'Add user',
@@ -92,4 +93,11 @@ return [
     'dashboard.data' => 'View Home data',
     'profit_loss_report.view' => 'View profit/loss report',
     'direct_sell.access' => 'Access sell',
+
+    // ── Commission Module Permissions ──
+    'commission.view'       => 'View commission module',
+    'commission.create'     => 'Add commission items',
+    'commission.update'     => 'Edit commission items',
+    'commission.delete'     => 'Delete commission items',
+    'commission.earnings'   => 'View commission earnings & sales',
 ];
