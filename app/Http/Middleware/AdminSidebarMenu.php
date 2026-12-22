@@ -760,11 +760,11 @@ if (auth()->user()->can('commission.view') || auth()->user()->can('supplier.view
                 'Commission Products',
                 ['icon' => '', 'active' => request()->segment(1) == 'commission-products']
             );
-            $sub->url(
-    action([\App\Http\Controllers\CommissionEarningController::class, 'index']),
-    'Earnings & Sales',
-    ['icon' => '', 'active' => request()->segment(1) == 'commission-earnings']
-);
+//             $sub->url(
+//     action([\App\Http\Controllers\CommissionEarningController::class, 'index']),
+//     'Earnings & Sales',
+//     ['icon' => '', 'active' => request()->segment(1) == 'commission-earnings']
+// );
         },
         [
             'icon' => '<svg aria-hidden="true" class="tw-size-5 tw-shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
