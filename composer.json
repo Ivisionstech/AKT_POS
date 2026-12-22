@@ -97,15 +97,18 @@
             "@php artisan package:discover --ansi"
         ]
     },
-    "config": {
-        "preferred-install": "dist",
-        "sort-packages": true,
-        "optimize-autoloader": true,
-        "allow-plugins": {
-            "ocramius/package-versions": true,
-            "php-http/discovery": true
-        }
+   "config": {
+    "preferred-install": "dist",
+    "sort-packages": true,
+    "optimize-autoloader": true,
+    "platform": {
+        "php": "8.2.0"
     },
+    "allow-plugins": {
+        "ocramius/package-versions": true,
+        "php-http/discovery": true
+    }
+},
     "minimum-stability": "dev",
     "prefer-stable": true
 }
