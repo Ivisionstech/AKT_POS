@@ -1658,6 +1658,63 @@
           </div>
         @endif
         
+        {{-- ─────────── Commission Permissions ─────────── --}}
+        <hr>
+        <div class="row check_group">
+          <div class="col-md-1">
+            <h4>@lang('role.commission')</h4>
+          </div>
+          <div class="col-md-2">
+            <div class="checkbox">
+              <label>
+                <input type="checkbox" class="check_all input-icheck"> {{ __('role.select_all') }}
+              </label>
+            </div>
+          </div>
+          <div class="col-md-9">
+            <div class="col-md-12">
+              <div class="checkbox">
+                <label>
+                  {!! Form::checkbox('permissions[]', 'commission.view', false, ['class' => 'input-icheck']); !!}
+                  {{ __('role.commission.view') }}
+                </label>
+              </div>
+            </div>
+            <div class="col-md-12">
+              <div class="checkbox">
+                <label>
+                  {!! Form::checkbox('permissions[]', 'commission.create', false, ['class' => 'input-icheck']); !!}
+                  {{ __('role.commission.create') }}
+                </label>
+              </div>
+            </div>
+            <div class="col-md-12">
+              <div class="checkbox">
+                <label>
+                  {!! Form::checkbox('permissions[]', 'commission.update', false, ['class' => 'input-icheck']); !!}
+                  {{ __('role.commission.update') }}
+                </label>
+              </div>
+            </div>
+            <div class="col-md-12">
+              <div class="checkbox">
+                <label>
+                  {!! Form::checkbox('permissions[]', 'commission.delete', false, ['class' => 'input-icheck']); !!}
+                  {{ __('role.commission.delete') }}
+                </label>
+              </div>
+            </div>
+            <div class="col-md-12">
+              <div class="checkbox">
+                <label>
+                  {!! Form::checkbox('permissions[]', 'commission.earnings', false, ['class' => 'input-icheck']); !!}
+                  {{ __('role.commission.earnings') }}
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
         @include('role.partials.module_permissions')
         <div class="row">
         <div class="col-md-12 text-center">
